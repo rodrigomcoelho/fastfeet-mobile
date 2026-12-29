@@ -5,14 +5,13 @@ module.exports = {
   extends: [
     'airbnb',
     'prettier',
-    'prettier/react',
   ],
   globals: {
     Atomics: 'readonly',
     SharedArrayBuffer: 'readonly',
     __DEV__: true,
   },
-  parser: 'babel-eslint',
+  parser: '@babel/eslint-parser',
   parserOptions: {
     ecmaFeatures: {
       jsx: true,
@@ -44,6 +43,8 @@ module.exports = {
     'react/jsx-props-no-spreading': 'off',
   },
   settings: {
+    // virtual module provided by react-native-dotenv
+    'import/core-modules': ['@env'],
     'import/resolver': {
       'babel-plugin-root-import': {
         rootPathSuffix: 'src'
